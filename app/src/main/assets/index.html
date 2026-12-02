@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وضوح — التحقق البصري و OSINT</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #38bdf8;
+    }
+    p {
+      margin: 0 0 12px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    input, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      padding: 12px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    input, textarea {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px dashed #38bdf8;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>وضوح (Wudooh)</h1>
+    <p>أداة مبدئية للتحقق البصري وفحص روابط الصور والمصادر المفتوحة (OSINT).</p>
+    <label for="mediaUrl">رابط صورة أو مصدر للتحقق:</label>
+    <input id="mediaUrl" type="url" placeholder="https://example.com/image.jpg" />
+    <label for="notes">ملاحظات أو سياق الخبر:</label>
+    <textarea id="notes" rows="3" placeholder="اكتب تفاصيل الادعاء أو المصدر..."></textarea>
+    <button onclick="analyzeInput()">فحص الرابط والملاحظات</button>
+    <div id="output" class="result">جاهز للفحص...</div>
+  </div>
+
+  <script>
+    function analyzeInput() {
+      const url = document.getElementById("mediaUrl").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+      const out = document.getElementById("output");
+
+      if (!url && !notes) {
+        out.textContent = "يرجى إدخال رابط أو ملاحظات أولاً.";
+        return;
+      }
+
+      let domain = "غير
